@@ -3,14 +3,14 @@ import 'package:fl_chart/fl_chart.dart';
 
 class ProgressChartWidget extends StatelessWidget {
   final int totalIntake; // Total water intake in milliliters
-  final int goalIntake = 2000; // Daily goal in milliliters (2 liters)
+  final int dailyGoal; // Daily goal in milliliters
 
-  const ProgressChartWidget({super.key, required this.totalIntake});
+  const ProgressChartWidget({super.key, required this.totalIntake, required this.dailyGoal});
 
   @override
   Widget build(BuildContext context) {
     final double progress =
-        (totalIntake / goalIntake).clamp(0.0, 1.0); // Progress percentage
+        (totalIntake / dailyGoal).clamp(0.0, 1.0); // Progress percentage
 
     return Container(
       padding: const EdgeInsets.all(16),
@@ -18,7 +18,7 @@ class ProgressChartWidget extends StatelessWidget {
       child: BarChart(
         BarChartData(
           alignment: BarChartAlignment.spaceAround,
-          maxY: goalIntake.toDouble(),
+          maxY: dailyGoal.toDouble(),
           barTouchData: BarTouchData(enabled: false),
           titlesData: FlTitlesData(
             show: true,
